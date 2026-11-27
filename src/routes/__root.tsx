@@ -4,11 +4,16 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { DemoProvider } from "@/lib/store";
+import { SiteFooter, SiteHeader } from "@/components/bf/site-header";
+import { FloatingBuddy } from "@/components/bf/buddy";
+import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,14 +86,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "BREATHE FORWARD — Breathe Better. Live Better. Move Forward." },
+      { name: "description", content: "ASPIRE's clean-air learning and action platform." },
+      { name: "author", content: "ASPIRE" },
+      { property: "og:title", content: "BREATHE FORWARD" },
+      { property: "og:description", content: "ASPIRE's clean-air learning and action platform." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,6 +100,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +131,22 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <DemoProvider>
+        <SiteHeader />
+        <PageTransition />
+        <SiteFooter />
+        <FloatingBuddy />
+        <Toaster position="top-center" richColors />
+      </DemoProvider>
     </QueryClientProvider>
+  );
+}
+
+function PageTransition() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  return (
+    <main key={path} className="animate-page min-h-[70vh]">
+      <Outlet />
+    </main>
   );
 }
