@@ -1,6 +1,7 @@
 # BREATHE FORWARD
-- [ ] Design system, generated landscape and Breathe Buddy
-- [ ] Shared navigation and saved demo progress
-- [ ] Home, Explore, Missions, Leaderboard, Rewards, Air Watch, Profile
-- [ ] Logo upload, replacement, removal and profile settings
-- [ ] Progression tests and desktop/mobile flow verification
+- [x] Existing design system, navigation, Home, Explore and Missions
+- [ ] Finish sample Leaderboard with podium, filters and personal rank
+- [ ] Finish Rewards with chest opening, claims and collection history
+- [ ] Finish sample Air Watch with readings, charts and health context
+- [ ] Finish Profile with settings, achievements, statistics and history
+- [ ] Verify saved progress, all seven pages, desktop/mobile flows and build status

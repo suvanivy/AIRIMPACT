@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep static demo activity in the shared DemoProvider and derive rankings and reward eligibility with browser-safe pure helpers so pages stay consistent without a backend.
+- Reuse collection visuals, activity lists and leaf-page metadata helpers across the completed pages to keep reward states and sharing details consistent.

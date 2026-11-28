@@ -149,6 +149,13 @@
 @utility animate-chest { animation: chest-shake .6s ease-in-out 2; }
 @utility animate-rays { animation: rays 12s linear infinite; }
 
+.chest-lid-open { transform: translateY(-24px) rotate(-8deg); transform-origin: 38px 81px; transition: transform .5s ease; }
+.aqi-good { color: var(--aqi-good); }
+.aqi-moderate { color: var(--aqi-moderate); }
+.aqi-sensitive { color: var(--aqi-sensitive); }
+.aqi-unhealthy { color: var(--aqi-unhealthy); }
+.aqi-hazard { color: var(--aqi-hazard); }
+
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
