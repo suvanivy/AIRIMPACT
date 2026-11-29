@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { useDemo } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logoAsset from "@/assets/breathe-forward-logo.webp.asset.json";
 
 export function BrandMark({ dark = false, className }: { dark?: boolean; className?: string }) {
   const { state } = useDemo();
@@ -11,17 +12,8 @@ export function BrandMark({ dark = false, className }: { dark?: boolean; classNa
     return <img src={state.logo} alt="BREATHE FORWARD logo" className={cn("h-10 w-auto max-w-[170px] object-contain", className)} />;
   }
   return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <span className={cn("relative grid h-9 w-9 place-items-center rounded-xl", dark ? "bg-ocean" : "bg-ice")}>
-        <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden>
-          <path d="M5 12c6 0 8-3 13-3a4 4 0 1 1-3 6.7" fill="none" stroke="var(--electric)" strokeWidth="2.6" strokeLinecap="round" />
-          <path d="M5 19c8 0 11 2 16 2a3.5 3.5 0 1 0-2.5-6" fill="none" stroke="var(--cyan)" strokeWidth="2.6" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className={cn("font-display text-[0.8rem] font-semibold leading-[1.05] tracking-[0.12em]", dark ? "text-on-dark" : "text-primary")}>
-        BREATHE<br />FORWARD
-      </span>
-    </span>
+    <img src={logoAsset.url} alt="BREATHE FORWARD logo" width={1045} height={300}
+      className={cn("h-10 w-auto max-w-[170px] object-contain", dark && "rounded-sm bg-card p-1", className)} />
   );
 }
 
@@ -51,7 +43,7 @@ export function LogoUploader() {
         <input ref={input} type="file" accept={ACCEPT} className="sr-only" aria-label="Upload logo file" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
         <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={() => input.current?.click()}>{state.logo ? <><RefreshCw /> Replace logo</> : <><ImageUp /> Upload logo</>}</Button>
-          {state.logo && <Button variant="outline" onClick={() => { setLogo(null); toast("Logo removed", { description: "The temporary brand mark is back." }); }}><Trash2 /> Remove</Button>}
+          {state.logo && <Button variant="outline" onClick={() => { setLogo(null); toast("Logo removed", { description: "The default BREATHE FORWARD logo is back." }); }}><Trash2 /> Remove</Button>}
         </div>
       </div>
     </div>

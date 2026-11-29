@@ -31,3 +31,4 @@ use the editor.
 
 - Keep static demo activity in the shared DemoProvider and derive rankings and reward eligibility with browser-safe pure helpers so pages stay consistent without a backend.
 - Reuse collection visuals, activity lists and leaf-page metadata helpers across the completed pages to keep reward states and sharing details consistent.
+- Use the shared BrandMark for the default CDN-hosted logo, with browser-local uploads as optional overrides, so all logo placements stay consistent.
