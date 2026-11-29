@@ -38,9 +38,9 @@ function Leaderboard() {
     <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div role="tablist" aria-label="Ranking period" className="inline-flex w-fit rounded-full border bg-card p-1">
-          {(["all", "week"] as const).map((p) => <button key={p} role="tab" aria-selected={period === p} onClick={() => setPeriod(p)} className={cn("rounded-full px-5 py-2.5 text-sm font-medium transition-colors", period === p ? "bg-navy text-on-dark" : "text-muted-foreground hover:text-foreground")}>{p === "all" ? "All-time XP" : "This week"}</button>)}
+          {(["all", "week"] as const).map((p) => <button key={p} role="tab" aria-selected={period === p} onClick={() => { if (p === period) return; setPeriod(p); window.__lovableEvents?.track?.("project.leaderboard_filter_used", { filter_type: "period", filter_value: p }); }} className={cn("rounded-full px-5 py-2.5 text-sm font-medium transition-colors", period === p ? "bg-navy text-on-dark" : "text-muted-foreground hover:text-foreground")}>{p === "all" ? "All-time XP" : "This week"}</button>)}
         </div>
-        <Select value={school} onValueChange={setSchool}>
+        <Select value={school} onValueChange={(value) => { if (value === school) return; setSchool(value); window.__lovableEvents?.track?.("project.leaderboard_filter_used", { filter_type: "school", filter_value: value }); }}>
           <SelectTrigger className="h-11 w-full bg-card md:w-64" aria-label="Filter by sample school"><SelectValue /></SelectTrigger>
           <SelectContent><SelectItem value="all">All sample schools</SelectItem>{SCHOOLS.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
         </Select>

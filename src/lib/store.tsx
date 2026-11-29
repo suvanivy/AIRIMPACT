@@ -101,52 +101,63 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const completeLesson = useCallback((w: number) => {
     const world = WORLDS[w];
     if (!world) return;
+    const done = state.lessons[w] ?? 0;
+    if (done >= world.lessons.length) return;
+    const finished = done + 1 === world.lessons.length;
     setState((s) => {
-      const done = s.lessons[w] ?? 0;
-      if (done >= world.lessons.length) return s;
+      const currentDone = s.lessons[w] ?? 0;
+      if (currentDone >= world.lessons.length) return s;
       const lessons = [...s.lessons];
-      lessons[w] = done + 1;
-      const finished = done + 1 === world.lessons.length;
-      const next = award({ ...s, lessons }, LESSON_XP, { kind: "lesson", label: finished ? `Completed world: ${world.name}` : `Lesson learned: ${world.lessons[done]?.title ?? ""}`, xp: LESSON_XP });
+      lessons[w] = currentDone + 1;
+      const currentFinished = currentDone + 1 === world.lessons.length;
+      const next = award({ ...s, lessons }, LESSON_XP, { kind: "lesson", label: currentFinished ? `Completed world: ${world.name}` : `Lesson learned: ${world.lessons[currentDone]?.title ?? ""}`, xp: LESSON_XP });
       setTimeout(() => {
-        if (finished && WORLDS[w + 1]) {
+        if (currentFinished && WORLDS[w + 1]) {
           toast.success(`${WORLDS[w + 1]?.name} unlocked`, { description: "The next world on your journey is open." });
           say(`You finished ${world.name}! ${WORLDS[w + 1]?.name} is now unlocked.`, "celebrate");
-        } else say(`+${LESSON_XP} XP. "${world.lessons[done]?.takeaway}"`, "happy");
+        } else say(`+${LESSON_XP} XP. "${world.lessons[currentDone]?.takeaway}"`, "happy");
       }, 0);
       return next;
     });
-  }, [award, say]);
+    window.__lovableEvents?.track?.("project.lesson_completed", { world_id: world.id, lesson_number: done + 1, world_completed: finished });
+  }, [award, say, state.lessons]);
 
   const startMission = useCallback((id: string) => {
     const m = MISSIONS.find((x) => x.id === id);
-    setState((s) => ({ ...s, missions: { ...s.missions, [id]: "active" } }));
-    if (m) say(`Mission started: ${m.title}. Mark it done when you've completed it in real life.`, "thinking");
-  }, [say]);
+    if (!m || state.missions[id] === "active" || state.missions[id] === "done") return;
+    setState((s) => {
+      if (s.missions[id] === "active" || s.missions[id] === "done") return s;
+      return { ...s, missions: { ...s.missions, [id]: "active" } };
+    });
+    window.__lovableEvents?.track?.("project.mission_started", { mission_id: id, cadence: m.cadence });
+    say(`Mission started: ${m.title}. Mark it done when you've completed it in real life.`, "thinking");
+  }, [say, state.missions]);
 
   const completeMission = useCallback((id: string) => {
     const m = MISSIONS.find((x) => x.id === id);
-    if (!m) return;
+    if (!m || state.missions[id] === "done") return;
     setState((s) => {
       if (s.missions[id] === "done") return s;
       let next: DemoState = { ...s, missions: { ...s.missions, [id]: "done" } };
       if (m.challengeId) next = { ...next, contributions: { ...next.contributions, [m.challengeId]: (next.contributions[m.challengeId] ?? 0) + 1 } };
       return award(next, m.xp, { kind: "mission", label: m.title, xp: m.xp });
     });
+    window.__lovableEvents?.track?.("project.mission_completed", { mission_id: id, cadence: m.cadence });
     toast.success(`Mission complete · +${m.xp} XP`, { description: m.impact });
     say(`Real-world impact! ${m.impact}`, "celebrate");
-  }, [award, say]);
+  }, [award, say, state.missions]);
 
   const claimReward = useCallback((id: string) => {
     const r = REWARDS.find((x) => x.id === id);
-    if (!r) return;
+    if (!r || state.claimed.includes(id) || state.xp < r.xp) return;
     setState((s) => {
       if (s.claimed.includes(id) || s.xp < r.xp) return s;
       return { ...s, claimed: [...s.claimed, id], history: [{ id: crypto.randomUUID(), kind: "reward" as const, label: `Claimed ${r.name}`, xp: 0, at: Date.now() }, ...s.history] };
     });
+    window.__lovableEvents?.track?.("project.reward_claimed", { reward_id: id, reward_kind: r.kind });
     toast.success(`${r.name} claimed`, { description: "It is now in your profile collection." });
     say(`Nice — ${r.name} is yours. Wear it proudly!`, "celebrate");
-  }, [say]);
+  }, [say, state.claimed, state.xp]);
 
   const level = levelFromXp(state.xp).level;
   const chestsAvailable = Math.max(0, level - 1 - state.chestsOpened);

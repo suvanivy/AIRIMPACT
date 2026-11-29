@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.leaderboard_filter_used": {
+      "event_schema_version": 1,
+      "description": "A learner changed the leaderboard period or sample-school filter.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "filter_type": {
+            "enum": [
+              "period",
+              "school"
+            ],
+            "type": "string"
+          },
+          "filter_value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filter_type",
+          "filter_value"
+        ],
+        "type": "object"
+      }
+    },
+    "project.lesson_completed": {
+      "event_schema_version": 1,
+      "description": "A learner marked a lesson as learned.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "lesson_number": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "world_completed": {
+            "type": "boolean"
+          },
+          "world_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "world_id",
+          "lesson_number",
+          "world_completed"
+        ],
+        "type": "object"
+      }
+    },
+    "project.mission_completed": {
+      "event_schema_version": 1,
+      "description": "A learner marked a clean-air mission complete.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cadence": {
+            "enum": [
+              "daily",
+              "weekly",
+              "community"
+            ],
+            "type": "string"
+          },
+          "mission_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mission_id",
+          "cadence"
+        ],
+        "type": "object"
+      }
+    },
+    "project.mission_started": {
+      "event_schema_version": 1,
+      "description": "A learner started a clean-air mission.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "cadence": {
+            "enum": [
+              "daily",
+              "weekly",
+              "community"
+            ],
+            "type": "string"
+          },
+          "mission_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mission_id",
+          "cadence"
+        ],
+        "type": "object"
+      }
+    },
+    "project.reward_claimed": {
+      "event_schema_version": 1,
+      "description": "A learner claimed an eligible reward.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "reward_id": {
+            "type": "string"
+          },
+          "reward_kind": {
+            "enum": [
+              "Badge",
+              "Certificate",
+              "Merch example"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "reward_id",
+          "reward_kind"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

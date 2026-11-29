@@ -1,7 +1,8 @@
 # BREATHE FORWARD
 - [x] Existing design system, navigation, Home, Explore and Missions
-- [ ] Finish sample Leaderboard with podium, filters and personal rank
-- [ ] Finish Rewards with chest opening, claims and collection history
-- [ ] Finish sample Air Watch with readings, charts and health context
-- [ ] Finish Profile with settings, achievements, statistics and history
-- [ ] Verify saved progress, all seven pages, desktop/mobile flows and build status
+- [x] Sample Leaderboard with podium, filters and personal rank
+- [x] Rewards with chest opening, claims and collection history
+- [x] Sample Air Watch with readings, charts and health context
+- [x] Profile with settings, achievements, statistics and history
+- [x] Instrument mission, lesson, reward and leaderboard analytics
+- [x] Verify analytics calls, event catalog and learner flows
